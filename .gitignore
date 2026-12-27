@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# LaTeX 编译产物
+docs/main.pdf
+docs/main.aux
+docs/main.log
+docs/main.out
+docs/main.fls
+docs/main.fdb_latexmk
+docs/main.xdv
+docs/main.synctex.gz
+docs/main.bbl
+docs/main.blg
+docs/main.toc
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

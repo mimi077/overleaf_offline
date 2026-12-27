@@ -1,0 +1,107 @@
+% !TEX program = xelatex
+% 编译引擎：XeLaTeX，支持中文、超链接
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}          % ctex宏包：提供中文排版支持
+\usepackage[margin=1.8cm]{geometry} % 页面页边距设置，四边1.8cm
+\usepackage{fontawesome5}        % 图标库
+\usepackage{titlesec}            % section标题格式
+\usepackage{enumitem}            % 列表缩进
+\usepackage[hidelinks]{hyperref} % 超链接
+\usepackage{xcolor}              % 颜色宏包
+\usepackage{graphicx}            % 插图
+\usepackage{array}               % 表格对齐
+
+\definecolor{primary}{HTML}{2B5F8A} % 主色调：深蓝
+\pagestyle{empty}                   % 无页眉页脚
+\setlength{\parindent}{0pt}       % 无首行缩进
+
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{6pt}{6pt}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2 \\
+  \textit{#3} \hfill \textit{#4}\par
+}
+
+\begin{document}
+%==== 简历头部：左图右文 ====
+\begin{tabular}{m{2.8cm} m{\dimexpr\textwidth-3.2cm\relax}}
+  \begin{center}
+%    \includegraphics[width=2.5cm]{mimi1.jpg}
+  \end{center} &
+  \begin{minipage}[c]{\linewidth}
+    {\LARGE\bfseries 潘志强}\\[4pt]
+    \faPhone\ 17768395937 \quad
+    \faEnvelope\ 3322346701@qq.com \quad
+    \faGithub\ https://github.com/mimi077 \quad
+    
+    {\itshape 求职关键词：phy, mac\quad|\quad 期望地点：京津冀}
+  \end{minipage}
+\end{tabular}
+\vspace{4pt}
+
+%==== 教育背景 ====
+\section{教育背景}
+\entry{曲阜师范大学}{2024.09 -- 2028.06}{通信工程 \quad 本科}{}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item 主修课程：通信原理、信号与系统、移动通信、信号数字处理
+  \item 竞赛：全国大学生非数学类\textbf{数学竞赛省一}，蓝桥杯\textbf{C/C++}程序设计竞赛省二、\textbf{单片机}组省二
+\end{itemize}
+
+%==== 专业技能 ====
+\section{专业技能}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{技术栈}：Linux、C/C++、Python/PyTorch、STK
+  \item \textbf{工具框架}：Git, Github
+\end{itemize}
+
+%==== 项目经历 ====
+\section{项目经历}
+
+\entry{基于2D CNN的AM/FM调制识别}{2026.06}{\quad 关键词：\textbf{CNN, STFT, pytorch}}{https://github.com/mimi077/CNN-AM-FM-Recognition}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item 将一维通信调制信号经STFT变换为二维频谱图，使用\textbf{PyTorch搭建4层卷积2D CNN网络}（含自适应池化、Dropout，总参数量52万），完成AM、FM信号分类识别。
+  \item 生成2000条仿真数据集，覆盖0–20 dB信噪比区间，实现信号调制、AWGN加噪、样本预处理流水线；整体测试准确率99.5\%，SNR≥5dB准确率约99\%，0dB条件下识别准确率94.2\%。
+  \item 借助混淆矩阵、多信噪比曲线开展性能分析，定位弱频偏FM信号的误分类根源；基于Flask开发Web可视化演示界面。
+\end{itemize}
+
+\entry{STK 星地链路访问数据解析与可视化}{2026.09}{\quad 关键词：\textbf{STK, numpy, matplotlib}}{https://github.com/mimi077/leo-stk-link-dataset-preprocessing}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item 面向NTN低轨卫星网络高动态、链路间歇通断特性，搭建\textbf{STK离线仿真+Python后处理}数据流水线，实现轨道环境建模与通信算法训练解耦
+  \item 在STK中导入CBERS-2B卫星TLE两行轨道根数，基于SGP4摄动模型完成LEO轨道推演；配置地面站Changchun 5°最低仰角约束，执行Access链路可见性计算，导出AER方位-仰角-斜距时序数据；使用Python完成数据清洗、UTC时间校准，生成标准化链路过境时隙表
+  \item 基于自由空间损耗模型离线计算信道增益与电波传播时延，将轨道几何信息映射为链路信道参数，完成链路指标统计与时序曲线可视化
+\end{itemize}
+
+\entry{高速移动信道功率分配策略研究}{2026.10}{\quad 关键词：\textbf{Sionna, 3GPP, 凸优化}}{https://github.com/mimi077/mobile-comm-power-allocation}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item 面向高铁高速移动场景，针对多普勒频移导致信道快速时变的问题，搭建了SISO的「均匀分配-注水上界」对比框架，量化不同车速下理论增益区间约9.4\%~10.8\%。
+  \item 基于Sionna实现3GPP TDL-C信道剖面，采用Sum-of-Sinusoids生成多普勒时变信道，并验证信道功率自相关函数与 $J_0^2(2\pi f_D \tau)$ 理论曲线的一致性。
+  \item 基于KKT条件推导并实现注水功率分配闭式解，使用二分法求解水位参数，并与cvxpy优化结果对拍，将能量预算约束误差控制在 $10^{-4}$ 量级。
+\end{itemize}
+
+
+\noindent\textbf{后续学习计划}\par\vspace{-2pt}
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt, topsep=0pt]
+\item 学习SB3强化学习、Gymnasium环境接口封装，搭建可复用通信仿真交互环境，引入强化学习策略和传统功率分配算法做性能对比。
+\item 引入STK输出的LEO真实链路时序与信道数据集，构建空天地一体化网络仿真环境，开展卫星场景下资源调度研究
+\end{itemize}
+
+
+%==== 校园经历 ====
+\section{校园经历}
+
+\entry{Trae on Campus 校园开发者活动}{2026.11}{\quad 角色：队长（5人团队）}{https://github.com/mimi077/trae-on-campus}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item 担任5人小队队长，团队由3名大一、1名大三同学组成，全员无前后端开发基础；基于Trae + T3全栈框架，主导Campus Hub校园一站式平台从0到可演示版本开发，覆盖闲置交易、失物招领、活动报名三大业务闭环，成功拿到\textbf{三等奖入围路演}，并由我路演答辩。
+  \item 负责需求拆解、任务分配与现场进度统筹，2小时内完成活动模块需求梳理、开发与联调，协调前端、服务部署、测试并行推进，保障演示版本准时交付。
+  \item 设计“测试即用户”验收机制，组织内部持续反馈迭代，共迭代4个版本；核心业务单元测试覆盖率99.7\%，完成公网部署。
+\end{itemize}
+
+%==== 自我评价 ====
+\section{自我评价}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+    \item 具备扎实的通信理论基础与学习能力，擅长借助开发工具辅助科研，甄别结果、校验理论边界。
+    \item 有单片机开发基础，愿意投入时间学习\textbf{ARM、FPGA等硬件开发，对Linux协议栈开发、边缘计算、空天地网络资源调度方向抱有浓厚兴趣}。
+\end{itemize}
+
+\end{document}

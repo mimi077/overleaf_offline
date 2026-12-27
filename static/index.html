@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LaTeX 在线编辑器</title>
+  <link rel="stylesheet" href="/vendor/codemirror.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="layout-split">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">TeX</span>
+      <span class="brand-name">LaTeX 在线编辑器</span>
+    </div>
+    <div class="file">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 2v6h6"/>
+      </svg>
+      <span id="fileName">main.tex</span>
+      <span class="dot" id="dirtyDot" title="有未编译的修改"></span>
+    </div>
+    <div class="actions">
+      <button id="btnCompile" class="btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        编译
+        <kbd>Ctrl+S</kbd>
+      </button>
+      <label class="switch" title="停止输入后自动编译">
+        <input type="checkbox" id="autoCompile" checked>
+        <span>自动编译</span>
+      </label>
+      <a id="btnDownload" class="btn ghost" href="/pdf?download=1">下载 PDF</a>
+      <button id="btnLayout" class="btn ghost" title="切换布局：分栏 → 仅编辑器 → 仅预览">分栏</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pane pane-editor" id="paneEditor">
+      <div class="editor-wrap"><textarea id="editor"></textarea></div>
+      <div class="log-panel" id="logPanel" hidden>
+        <div class="log-head">
+          <span id="logTitle">编译日志</span>
+          <button id="btnCloseLog" class="tiny" title="收起日志">收起</button>
+        </div>
+        <div class="log-body" id="logBody"></div>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitter" title="拖动调整宽度"></div>
+
+    <section class="pane pane-pdf" id="panePdf">
+      <div class="pdf-head">
+        <span>PDF 预览</span>
+        <span id="pdfMeta" class="meta">—</span>
+      </div>
+      <div class="pdf-body">
+        <iframe id="pdfFrame" title="PDF 预览"></iframe>
+        <div class="pdf-empty" id="pdfEmpty">还没有生成 PDF，点击右上角「编译」。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status" class="status idle">就绪</span>
+    <span id="statusInfo" class="status-info"></span>
+    <span class="spacer"></span>
+    <span id="cursorInfo" class="cursor-info">行 1，列 1</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/vendor/codemirror.js"></script>
+  <script src="/vendor/stex.js"></script>
+  <script src="/vendor/matchbrackets.js"></script>
+  <script src="/vendor/closebrackets.js"></script>
+  <script src="/vendor/active-line.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
